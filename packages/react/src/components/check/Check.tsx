@@ -6,7 +6,10 @@ import {
   type ReactNode,
 } from 'react'
 import { CuIcon } from '../icon/Icon'
-import { CuTag } from '../tag/Tag'
+import { CuCheckBaseBox } from '../check-base'
+
+/** 兼容旧路径：check 入口继续对外提供盒子外壳及其 props 类型 */
+export { CuCheckBaseBox, type CheckBaseBoxProps } from '../check-base'
 
 export type CheckValue = string | number | boolean
 
@@ -94,51 +97,6 @@ export function useRadioDelegate(
   }
 
   return { isChecked, onClick }
-}
-
-export interface CheckBaseBoxProps {
-  className?: string
-  label?: string
-  disabled?: boolean
-  isChecked?: boolean
-  /** lt | rt */
-  iconPosition?: string
-  /** a11y：box 形态由具体变体声明 checkbox/radio */
-  role?: 'checkbox' | 'radio'
-  onClick?: () => void
-  children?: ReactNode
-}
-
-export function CuCheckBaseBox({
-  className,
-  label = '',
-  disabled = false,
-  isChecked = false,
-  iconPosition = 'rt',
-  onClick,
-  children,
-}: CheckBaseBoxProps) {
-  return (
-    <div
-      onClick={onClick}
-      className={[
-        'cu-check-base-box',
-        className,
-        iconPosition,
-        disabled ? 'is-disabled' : '',
-        isChecked ? 'is-checked' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      {children ?? label}
-      {isChecked ? (
-        <CuTag size="tiny" shape="quarter" type="fill">
-          <CuIcon name="right" size="xs" />
-        </CuTag>
-      ) : null}
-    </div>
-  )
 }
 
 export interface CheckProps {

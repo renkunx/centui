@@ -6,8 +6,9 @@
  * 2. 每个入口在 package.json exports 里都有 `./es/<name>`（types/import/require 三件套）
  * 3. exports 不得指向不存在的入口（防止删组件后遗留导出）
  * 4. 主入口必须 re-export 每个组件目录
- * 5. 微信小程序必须覆盖 Vue 全部组件目录，且新增目录在结构组件白名单内
- * 6. 文档站（中/英 mdx、Vue/React demo、API 表）与样式源必须覆盖每个 Vue 组件
+ * 5. React 必须覆盖 Vue 的每个按需导出（Vue 独有导出可加入 VUE_ONLY_EXPORTS 豁免）
+ * 6. 微信小程序必须覆盖 Vue 全部组件目录，且新增目录在结构组件白名单内
+ * 7. 文档站（中/英 mdx、Vue/React demo、API 表）与样式源必须覆盖每个 Vue 组件
  *
  * 用法：node scripts/verify-public-api.mjs
  */
@@ -17,7 +18,9 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const errors = []
+const warnings = []
 const fail = msg => errors.push(msg)
+const warn = msg => warnings.push(msg)
 
 const isDir = p => existsSync(p) && statSync(p).isDirectory()
 const componentDirs = pkg =>
@@ -29,6 +32,16 @@ const entryNames = pkg =>
     .filter(file => /\.tsx?$/.test(file) && file !== 'index.ts')
     .map(file => file.replace(/\.tsx?$/, ''))
     .sort()
+const exportNames = pkg => {
+  const pkgJson = JSON.parse(readFileSync(join(ROOT, 'packages', pkg, 'package.json'), 'utf8'))
+  return Object.keys(pkgJson.exports ?? {})
+    .filter(key => key.startsWith('./es/'))
+    .map(key => key.slice('./es/'.length))
+    .sort()
+}
+
+/** Vue 独有的按需导出（React 侧无需实现）；命中时只 warn，不算失败 */
+const VUE_ONLY_EXPORTS = new Set([])
 
 /** React 的 date-picker 入口复用 components/picker/DatePicker，没有独立目录 */
 const ENTRY_WITHOUT_DIR = new Set(['date-picker'])
@@ -56,10 +69,7 @@ for (const pkg of ['vue', 'react']) {
   const entries = entryNames(pkg)
   const pkgJson = JSON.parse(readFileSync(join(ROOT, 'packages', pkg, 'package.json'), 'utf8'))
   const exportsMap = pkgJson.exports ?? {}
-  const exportNames = Object.keys(exportsMap)
-    .filter(key => key.startsWith('./es/'))
-    .map(key => key.slice('./es/'.length))
-    .sort()
+  const pkgExportNames = exportNames(pkg)
   const indexSource = readFileSync(join(ROOT, 'packages', pkg, 'src', 'index.ts'), 'utf8')
 
   // 1. 组件目录 → 按需入口
@@ -84,7 +94,7 @@ for (const pkg of ['vue', 'react']) {
   }
 
   // 3. exports 不得指向不存在的入口
-  for (const name of exportNames) {
+  for (const name of pkgExportNames) {
     if (!entries.includes(name)) {
       fail(`${pkg}: exports["./es/${name}"] 指向不存在的入口 src/${name}.ts`)
     }
@@ -105,7 +115,20 @@ for (const pkg of ['vue', 'react']) {
   }
 }
 
-// 5. 微信小程序组件覆盖
+// 5. React 必须覆盖 Vue 的每个按需导出（Vue 独有组件用 VUE_ONLY_EXPORTS 显式豁免）
+const vueExportNames = exportNames('vue')
+const reactExportNames = new Set(exportNames('react'))
+for (const name of vueExportNames) {
+  if (VUE_ONLY_EXPORTS.has(name)) {
+    warn(`react 未实现 vue 的按需导出（白名单豁免）: ${name}`)
+    continue
+  }
+  if (!reactExportNames.has(name)) {
+    fail(`react 缺少 vue 的按需导出: ${name}`)
+  }
+}
+
+// 6. 微信小程序组件覆盖
 const wechatDir = join(ROOT, 'packages', 'wechat', 'src', 'components')
 const wechatDirs = readdirSync(wechatDir).filter(name => isDir(join(wechatDir, name))).sort()
 for (const name of vueDirs) {
@@ -124,7 +147,7 @@ for (const name of wechatDirs) {
   }
 }
 
-// 6. 文档 / 样式覆盖
+// 7. 文档 / 样式覆盖
 for (const name of vueDirs) {
   const checks = [
     [`docs: 缺少中文文档 docs/src/content/docs/components/${name}.mdx`, `docs/src/content/docs/components/${name}.mdx`],
@@ -139,6 +162,11 @@ for (const name of vueDirs) {
   if (!NO_STYLE_SOURCE.has(name) && !existsSync(join(ROOT, `packages/styles/src/components/${name}.styl`))) {
     fail(`styles: 缺少样式源 packages/styles/src/components/${name}.styl`)
   }
+}
+
+if (warnings.length > 0) {
+  console.warn(`公共 API 面校验提醒（${warnings.length} 项）：`)
+  for (const message of warnings) console.warn(`  ⚠ ${message}`)
 }
 
 if (errors.length > 0) {

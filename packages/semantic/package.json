@@ -1,0 +1,16 @@
+{
+  "name": "@centui/semantic",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "框架无关的语义契约规格宿主（ARIA role / accessible name / 文本），不发布、零运行时依赖",
+  "exports": {
+    ".": "./src/index.ts",
+    "./specs/*": "./src/specs/*.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
+  }
+}

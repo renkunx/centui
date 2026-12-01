@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { CuIcon } from '../icon/Icon'
-import { CuCheckBaseBox } from '../check/Check'
+import { CuCheckBaseBox } from '../check-base'
 import { RadioGroupContext, useRadioDelegate, type CheckValue, type RadioRootGroupValue } from '../check/Check'
 
 export interface RadioProps {

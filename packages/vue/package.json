@@ -288,6 +288,7 @@
     "vue": "^3.4.0"
   },
   "devDependencies": {
+    "@centui/semantic": "workspace:*",
     "@centui/styles": "workspace:*",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vitest/coverage-istanbul": "^5.1.1",

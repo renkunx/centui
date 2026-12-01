@@ -282,6 +282,9 @@ importers:
         specifier: '>=18.0.0'
         version: 19.3.0(react@19.3.0)
     devDependencies:
+      '@centui/semantic':
+        specifier: workspace:*
+        version: link:../semantic
       '@centui/styles':
         specifier: workspace:*
         version: link:../styles
@@ -310,6 +313,18 @@ importers:
         specifier: ^5.1.0
         version: 5.1.0(@vue/language-core@3.3.11)(esbuild@0.28.2)(rolldown@1.2.8)(typescript@5.9.3)(vite@8.3.8(@types/node@26.5.1)(esbuild@0.28.2)(stylus@0.64.0)(yaml@2.9.1))
 
+  packages/semantic:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.5.1
+        version: 26.5.1
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.3
+        version: 5.1.1(@types/node@26.5.1)(@vitest/coverage-istanbul@5.1.1)(jsdom@30.0.1)(vite@8.3.8(@types/node@26.5.1)(esbuild@0.28.2)(stylus@0.64.0)(yaml@2.9.1))
+
   packages/styles:
     devDependencies:
       autoprefixer:
@@ -334,6 +349,9 @@ importers:
         specifier: workspace:*
         version: link:../core
     devDependencies:
+      '@centui/semantic':
+        specifier: workspace:*
+        version: link:../semantic
       '@centui/styles':
         specifier: workspace:*
         version: link:../styles

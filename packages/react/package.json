@@ -74,6 +74,11 @@
       "import": "./dist/check.js",
       "require": "./dist/check.cjs"
     },
+    "./es/check-base": {
+      "types": "./dist/check-base.d.ts",
+      "import": "./dist/check-base.js",
+      "require": "./dist/check-base.cjs"
+    },
     "./es/codebox": {
       "types": "./dist/codebox.d.ts",
       "import": "./dist/codebox.js",
@@ -284,6 +289,7 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
+    "@centui/semantic": "workspace:*",
     "@centui/styles": "workspace:*",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
