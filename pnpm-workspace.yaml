@@ -27,3 +27,5 @@ overrides:
   'brace-expansion@<2': '>=1.1.21 <2'
   'brace-expansion@>=2 <4': '>=2.1.7 <3'
   'brace-expansion@>=4': '>=5.0.12'
+  # GHSA-ghv9-86vm-4v8m：cross-spawn 7.0.x Windows 命令行注入，顶到 7.1+（不跟 8.x 纯 ESM）
+  'cross-spawn': '>=7.1.0 <8'
