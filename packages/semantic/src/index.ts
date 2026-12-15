@@ -1,2 +1,5 @@
 export type { Assertion, Locator, SemanticCase, SemanticStep } from './types'
 export { checkBoxBaseCases } from './specs/check-box-base'
+export { buttonCases } from './specs/button'
+export { popupCases } from './specs/popup'
+export { toastCases, toastImperativeCases } from './specs/toast'

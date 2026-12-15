@@ -15,7 +15,13 @@
       @after-enter="onPopupTransitionEnd"
       @after-leave="onPopupTransitionEnd"
     >
-      <div v-show="isPopupBoxShow" class="cu-popup-box" :class="[transitionName]">
+      <div
+        v-show="isPopupBoxShow"
+        class="cu-popup-box"
+        :class="[transitionName]"
+        role="dialog"
+        aria-modal="true"
+      >
         <slot></slot>
       </div>
     </transition>
