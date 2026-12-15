@@ -7,10 +7,10 @@
       @show="onShow"
       @hide="onHide"
     >
-      <div v-if="$slots.default" class="cu-toast-content" :class="{ square }">
+      <div v-if="$slots.default" class="cu-toast-content" :class="{ square }" role="status">
         <slot></slot>
       </div>
-      <div v-else class="cu-toast-content" :class="{ square }">
+      <div v-else class="cu-toast-content" :class="{ square }" role="status">
         <CuIcon v-if="icon" :name="icon" size="lg" :svg="iconSvg" />
         <div v-if="content" class="cu-toast-text" v-text="content"></div>
       </div>

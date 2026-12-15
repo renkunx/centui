@@ -117,9 +117,11 @@ export const CuToast = forwardRef<ToastExposed, ToastProps>(function CuToast(
       {/* onShow/onHide 由上方 visible effect 单一来源驱动，避免与 Popup 过渡回调重复触发 */}
       <CuPopup value={visible} hasMask={hasMask} maskClosable={false}>
         {children ? (
-          <div className={`cu-toast-content${square ? ' square' : ''}`}>{children}</div>
+          <div className={`cu-toast-content${square ? ' square' : ''}`} role="status">
+            {children}
+          </div>
         ) : (
-          <div className={`cu-toast-content${square ? ' square' : ''}`}>
+          <div className={`cu-toast-content${square ? ' square' : ''}`} role="status">
             {icon ? <CuIcon name={icon} size="lg" svg={iconSvg} /> : null}
             {content !== '' ? <div className="cu-toast-text">{content}</div> : null}
           </div>

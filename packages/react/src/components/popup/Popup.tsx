@@ -291,6 +291,8 @@ export function CuPopup({
         ></div>
         <div
           className={`cu-popup-box ${transitionName}`}
+          role="dialog"
+          aria-modal="true"
           style={{ display: isPopupBoxShow ? undefined : 'none' }}
         >
           {children}

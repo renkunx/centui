@@ -29,4 +29,12 @@ export interface Locator {
 }
 
 export type Assertion =
-  'exists' | 'not-exists' | 'checked' | 'unchecked' | 'disabled' | 'text-equals'
+  | 'exists'
+  | 'not-exists'
+  | 'checked'
+  | 'unchecked'
+  | 'disabled'
+  | 'text-equals'
+  | 'visible'
+  | 'hidden'
+  | 'event-fired'
